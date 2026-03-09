@@ -1,0 +1,36 @@
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+}
+.search-input { flex: 1 1 200px; min-width: 180px; }
+.filter-select { flex: 0 1 160px; }
+.price-input   { flex: 0 1 90px; min-width: 80px; }
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 1.25rem;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.page-info { font-size: 0.9rem; color: var(--ink-light); }
+
+@media (max-width: 600px) {
+  .filter-bar { padding: 0.75rem; gap: 0.5rem; }
+  .search-input { flex: 1 1 100%; }
+}

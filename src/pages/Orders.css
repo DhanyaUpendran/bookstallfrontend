@@ -1,0 +1,72 @@
+.orders-list { display: flex; flex-direction: column; gap: 1rem; }
+
+.order-card {
+  padding: 1.25rem 1.5rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.order-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow); }
+
+.order-card-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.order-id { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+.order-date { font-size: 0.8rem; color: var(--ink-light); margin-top: 0.2rem; }
+.order-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+.order-total { font-size: 1.1rem; color: var(--gold); }
+
+.order-items-preview { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.order-item-chip {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: var(--cream); border-radius: var(--radius-sm);
+  padding: 0.3rem 0.6rem; font-size: 0.8rem;
+}
+.item-chip-cover { width: 20px; height: 26px; border-radius: 2px; overflow: hidden; display:flex; align-items:center; flex-shrink:0; }
+.item-chip-cover img { width: 100%; height: 100%; object-fit: cover; }
+.item-chip-title { font-weight: 500; color: var(--ink); max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-chip-qty { color: var(--ink-light); }
+.more-items { font-size: 0.8rem; color: var(--ink-light); align-self: center; }
+
+/* Order Detail */
+.back-link { display: inline-block; color: var(--gold); font-size: 0.9rem; font-weight: 600; margin-bottom: 1.5rem; }
+.order-detail-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+
+.order-progress {
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap; gap: 0.5rem;
+}
+.progress-step { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--ink-light); position: relative; }
+.progress-step.done { color: var(--sage); }
+.progress-dot {
+  width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; background: var(--white);
+}
+.progress-step.done .progress-dot { border-color: var(--sage); background: rgba(90,122,92,0.1); color: var(--sage); }
+.progress-line { width: 60px; height: 2px; background: var(--border); position: absolute; left: 100%; top: 17px; margin-left: 4px; }
+.progress-line.done { background: var(--sage); }
+
+.order-detail-grid { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; align-items: start; }
+.order-items-card { padding: 1.5rem; }
+.order-items-card h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; margin-bottom: 1.25rem; }
+
+.order-detail-item { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+.odi-cover { width: 52px; height: 72px; border-radius: 4px; overflow: hidden; background: var(--cream); display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+.odi-cover img { width:100%; height:100%; object-fit:cover; }
+.odi-info { flex: 1; }
+.odi-title { font-weight: 600; font-size: 0.9rem; }
+.odi-author { font-size: 0.8rem; color: var(--ink-light); }
+.odi-right { text-align: right; }
+.odi-qty { font-size: 0.8rem; color: var(--ink-light); }
+.odi-price { font-weight: 700; color: var(--gold); }
+
+.order-total-row { display: flex; justify-content: space-between; padding-top: 1rem; font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+
+.info-card { padding: 1.25rem; }
+.info-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--ink-light); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.65rem; }
+.info-card p { font-size: 0.9rem; color: var(--ink); margin-bottom: 0.2rem; }
+
+@media (max-width: 768px) {
+  .order-detail-grid { grid-template-columns: 1fr; }
+  .progress-line { display: none; }
+  .order-progress { justify-content: flex-start; }
+}
